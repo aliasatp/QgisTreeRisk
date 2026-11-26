@@ -160,8 +160,6 @@ def crea_layer_comuni(percorso_gpkg=None, crs=None):
 
 
 def _configura_form_comuni(lyr):
-    fi = lambda n: lyr.fields().indexOf(n)
-
     # Widget editor
     _editor(lyr, "com_id",      "Hidden",  {})
     _editor(lyr, "com_nome",    "TextEdit", {"IsMultiline": False})
@@ -298,8 +296,6 @@ def crea_layer_zonizzazione(percorso_gpkg=None, crs=None):
 
 
 def _configura_form_zonizzazione(lyr):
-    fi = lambda n: lyr.fields().indexOf(n)
-
     # Widget editor
     _editor(lyr, "dz_id",    "Hidden", {})
     _editor(lyr, "dz_nome",  "TextEdit", {"IsMultiline": False})
@@ -437,7 +433,6 @@ class AreteCreaComuniAlgorithm(QgsProcessingAlgorithm):
             feedback.reportError(err, True)
             return {}
 
-        from qgis.core import QgsProject
         QgsProject.instance().addMapLayer(lyr)
 
         feedback.pushInfo("Layer comuni aggiunto al progetto: " + lyr.name())
@@ -502,7 +497,6 @@ class AreteCreaZonizzazioneAlgorithm(QgsProcessingAlgorithm):
             feedback.reportError(err, True)
             return {}
 
-        from qgis.core import QgsProject
         QgsProject.instance().addMapLayer(lyr)
 
         feedback.pushInfo("Layer zonizzazione aggiunto al progetto: " + lyr.name())
